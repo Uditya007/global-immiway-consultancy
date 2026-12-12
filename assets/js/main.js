@@ -382,7 +382,7 @@
     });
   }
 
-  // 7. Back-to-top visibility
+  // 7. Back-to-top visibility & Hero video autoplay safeguard
   function initScrollHelpers() {
     const btn = document.getElementById("backToTopBtn");
     if (!btn) return;
@@ -395,8 +395,24 @@
     });
   }
 
+  function initHeroVideo() {
+    const video = document.getElementById("heroBgVideo");
+    if (!video) return;
+    video.muted = true;
+    video.playsInline = true;
+    const tryPlay = () => {
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+    };
+    tryPlay();
+    document.addEventListener("touchstart", tryPlay, { once: true, passive: true });
+  }
+
   // Initialize everything once DOM is ready
   document.addEventListener("DOMContentLoaded", () => {
+    initHeroVideo();
     hydrateFlags(document);
     initUniversityTabs();
     initCarousel("servicesTrack", "servicesPrev", "servicesNext");

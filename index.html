@@ -236,9 +236,22 @@
        SECTION 1: HERO BANNER
   ========================================================= -->
   <section id="top" class="moec-sc-banner-style-section">
-    <picture class="home-banner-picture">
-      <img src="assets/images/hero-banner.jpg" alt="Global Immiway Consultancy students" class="home-banner-img" />
-    </picture>
+    <div class="home-banner-picture">
+      <video
+        id="heroBgVideo"
+        class="home-banner-img"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        poster="assets/images/hero-banner.jpg"
+        aria-label="Global Immiway Consultancy student background video">
+        <source src="assets/videos/student-hero.mov" type="video/mp4" />
+        <source src="assets/videos/student-hero.mov" type="video/quicktime" />
+      </video>
+    </div>
 
     <div class="auto-container">
       <div class="row align-items-center">
