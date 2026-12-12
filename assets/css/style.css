@@ -591,7 +591,7 @@ li.moec-sc-item-list.moec-sc-header-dropdown > .header-btn::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(244, 247, 251, 0.92) 0%, rgba(244, 247, 251, 0.72) 48%, rgba(26, 81, 158, 0.14) 100%);
+  background: linear-gradient(90deg, rgba(244, 247, 251, 0.86) 0%, rgba(244, 247, 251, 0.62) 48%, rgba(26, 81, 158, 0.12) 100%);
   pointer-events: none;
 }
 
@@ -601,8 +601,8 @@ li.moec-sc-item-list.moec-sc-header-dropdown > .header-btn::after {
   object-fit: cover;
   object-position: center center;
   display: block;
-  opacity: 0.38;
-  filter: saturate(0.85) contrast(0.95);
+  opacity: 0.58;
+  filter: saturate(0.92) contrast(0.98);
 }
 
 .moec-sc-banner-style-section .auto-container {
@@ -2226,10 +2226,10 @@ footer.site-footer {
   }
   .home-banner-img {
     object-position: center center;
-    opacity: 0.36;
+    opacity: 0.55;
   }
   .home-banner-picture::after {
-    background: linear-gradient(180deg, rgba(244, 247, 251, 0.72) 0%, rgba(244, 247, 251, 0.58) 55%, rgba(244, 247, 251, 0.86) 100%);
+    background: linear-gradient(180deg, rgba(244, 247, 251, 0.64) 0%, rgba(244, 247, 251, 0.48) 55%, rgba(244, 247, 251, 0.78) 100%);
   }
   .moec-sc-banner-style-section .moec-sc-content-box h1 {
     font-size: 30px;
