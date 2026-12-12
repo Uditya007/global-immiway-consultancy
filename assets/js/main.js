@@ -320,7 +320,7 @@
           Number(document.getElementById("vsHistory").value);
 
         const label = score >= 85 ? "Strong Approval Profile" : score >= 70 ? "Good Eligibility — Minor Guidance Recommended" : "Needs Expert Profile Structuring";
-        const visaText = type === "study" ? "Study Visa" : "Visitor / Tourist Visa";
+        const visaText = type === "study" ? "Study Visa" : type === "tourist" ? "Tourist Visa" : "Visitor Visa";
         const waMsg = encodeURIComponent(
           `Hello Global Immiway Consultancy, I checked my ${visaText} Score for ${country} (${score}/100). I would like a free profile assessment.`
         );
