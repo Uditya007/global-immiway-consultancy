@@ -382,17 +382,109 @@
     });
   }
 
-  // 7. Back-to-top visibility & Hero video autoplay safeguard
+  // 7. Back-to-top visibility, Scroll Progress Bar, Scroll Reveal & Stat Counters
   function initScrollHelpers() {
     const btn = document.getElementById("backToTopBtn");
-    if (!btn) return;
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 360) {
-        btn.classList.add("visible");
-      } else {
-        btn.classList.remove("visible");
+    const progressBar = document.getElementById("scrollProgressBar");
+    const header = document.querySelector(".moec-sc-header-section");
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (btn) {
+        btn.classList.toggle("visible", y > 360);
       }
+      if (header) {
+        header.classList.toggle("header-scrolled", y > 20);
+      }
+      if (progressBar) {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = scrollable > 0 ? Math.min(100, Math.max(0, (y / scrollable) * 100)) : 0;
+        progressBar.style.width = `${pct}%`;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  function animateStatCounter(el) {
+    const target = Number(el.getAttribute("data-target"));
+    const suffix = el.getAttribute("data-suffix") || "";
+    if (!target || el.dataset.animated === "1") return;
+    el.dataset.animated = "1";
+
+    const useCompactK = target >= 1000 && el.textContent.trim().toUpperCase().includes("K");
+    const duration = 1200;
+    const start = performance.now();
+
+    function step(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased);
+      if (useCompactK) {
+        const kVal = current >= 1000 ? `${(current / 1000).toFixed(current % 1000 === 0 ? 0 : 1)}K` : String(current);
+        el.textContent = `${kVal}${suffix}`;
+      } else {
+        el.textContent = `${current}${suffix}`;
+      }
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function initScrollAnimations() {
+    const revealGroups = [
+      { selector: ".moec-sc-feature-block-one", stagger: true },
+      { selector: ".stat-card-mini", stagger: true, effect: "reveal-scale" },
+      { selector: ".about-img-wrapper", effect: "reveal-left" },
+      { selector: ".moec-sc-about-section .moec-sc-content-box", effect: "reveal-right" },
+      { selector: ".moec-sc-education-section .content-box", effect: "reveal-left" },
+      { selector: ".education-visual-card", effect: "reveal-right" },
+      { selector: ".sec-title", stagger: false },
+      { selector: ".enquiry-section .form-card", effect: "reveal-scale" },
+      { selector: ".sc-cta-banner-main .row > div", stagger: true },
+      { selector: ".why-choose-us .feature-block", stagger: true },
+      { selector: ".coaching-block-two", stagger: true },
+      { selector: ".social-stat-card", stagger: true },
+      { selector: ".moec-faq-wrapper .accordion-item", stagger: true },
+      { selector: ".moec-footer-wrapper .row > div", stagger: true }
+    ];
+
+    const targets = [];
+    revealGroups.forEach(({ selector, stagger, effect }) => {
+      document.querySelectorAll(selector).forEach((el, idx) => {
+        el.classList.add("reveal-on-scroll");
+        if (effect) el.classList.add(effect);
+        if (stagger) {
+          const delayClass = `reveal-delay-${(idx % 5) + 1}`;
+          el.classList.add(delayClass);
+        }
+        targets.push(el);
+      });
     });
+
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            const statNum = entry.target.querySelector(".stat-num[data-target]");
+            if (statNum) animateStatCounter(statNum);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -35px 0px" }
+    );
+
+    targets.forEach((el) => observer.observe(el));
   }
 
   function initHeroVideo() {
@@ -424,5 +516,6 @@
     bindCounsellingForm("mainCounsellingForm");
     bindCounsellingForm("modalCounsellingForm");
     initScrollHelpers();
+    initScrollAnimations();
   });
 })();
